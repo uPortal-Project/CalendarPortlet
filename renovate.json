@@ -37,6 +37,15 @@
       "description": "The 2.x releases preserve the javax.xml.bind.* package namespace. 3+ moves to jakarta.xml.bind as part of Jakarta EE 9+, which this portlet is not migrating to yet."
     },
     {
+      "matchPackageNames": [
+        "org.jvnet.jaxb:jaxb-maven-plugin",
+        "org.jvnet.jaxb:jaxb2-basics",
+        "org.jvnet.jaxb:jaxb2-basics-runtime"
+      ],
+      "allowedVersions": "< 3.0",
+      "description": "jaxb2basicsVersion is a single property shared by jaxb-maven-plugin, jaxb2-basics and jaxb2-basics-runtime, and jaxb2-basics-runtime is not published past 2.0.16. The 2.x releases keep the javax.xml.bind namespace; 3+ moves to jakarta.xml.bind. Keep the whole set on 2.x until it can move together."
+    },
+    {
       "matchPackageNames": ["org.codehaus.plexus:plexus-archiver"],
       "allowedVersions": "< 4.10.0",
       "description": "plexus-archiver 4.10+ requires a newer commons-io (BoundedInputStream.builder()) than the one bundled with maven-war-plugin 3.4.0 (pinned by uportal-portlet-parent). Revisit once the parent bumps maven-war-plugin to 3.5.x+."
